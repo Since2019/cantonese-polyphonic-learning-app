@@ -74,3 +74,10 @@ footer { padding:35px 6vw; background:var(--ink); color:white; display:flex; ali
 @media (max-width:850px) { .expression-grid { grid-template-columns:1fr 1fr; } }
 @media (max-width:540px) { .expression-grid { grid-template-columns:1fr; } .expression-grid h3 { font-size:32px; } }
 .voice-note { margin-top:14px; padding:12px 14px; background:#fff3cd; border:1px solid #d9b23c; color:#5c4a00 !important; font-size:13px; line-height:1.7; }
+.en { display:block; margin-top:5px; color:#8a9297; font-size:12px; line-height:1.6; font-style:italic; }
+.en-light { color:#9fb0b8 !important; }
+.intro-en { max-width:540px; margin:-14px 0 28px; font-size:13px; }
+.meaning-en { margin-top:3px; font-size:13px; }
+.expression-note .en, .mouth-tip .en { margin-top:6px; }
+.quiz-prompt-en { margin:-16px 0 24px; font-size:13px; }
+.feedback .en { color:inherit; opacity:.75; }
