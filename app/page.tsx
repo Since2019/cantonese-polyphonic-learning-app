@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const words = [
   {
@@ -335,6 +335,7 @@ export default function Home() {
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [voiceNote, setVoiceNote] = useState("");
   const activeAudio = useRef<HTMLAudioElement | null>(null);
   const word = words[activeWord];
   const current = quiz[question];
@@ -348,14 +349,81 @@ export default function Home() {
     void audio.play();
   }
 
-  function speakExpression(text: string) {
+  function findCantoneseVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    const score = (voice: SpeechSynthesisVoice) => {
+      const lang = voice.lang.toLowerCase().replace("_", "-");
+      const name = voice.name.toLowerCase();
+      if (lang.startsWith("yue")) return 4;
+      if (lang === "zh-hk" || lang.startsWith("zh-hk-")) return 3;
+      if (name.includes("cantonese") || name.includes("粵語") || name.includes("粤语")) return 2;
+      if (name.includes("hong kong") || name.includes("香港")) return 1;
+      return 0;
+    };
+    return voices
+      .map((voice) => ({ voice, score: score(voice) }))
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score)[0]?.voice;
+  }
+
+  function loadVoices(): Promise<void> {
+    return new Promise((resolve) => {
+      if (window.speechSynthesis.getVoices().length > 0) {
+        resolve();
+        return;
+      }
+      const timer = window.setTimeout(resolve, 1500);
+      window.speechSynthesis.addEventListener(
+        "voiceschanged",
+        () => {
+          window.clearTimeout(timer);
+          resolve();
+        },
+        { once: true },
+      );
+    });
+  }
+
+  useEffect(() => {
     if (!("speechSynthesis" in window)) return;
+    let cancelled = false;
+    const report = async () => {
+      await loadVoices();
+      if (cancelled) return;
+      const voice = findCantoneseVoice();
+      setVoiceNote(
+        voice
+          ? `粤语语音已就绪：${voice.name}（${voice.lang}）`
+          : "未检测到粤语语音：请用 Chrome / Edge 打开，或在 Windows 设置里添加「中文（香港）」语音包。冇粤语语音时唔会用普通话顶替。",
+      );
+    };
+    void report();
+    window.speechSynthesis.addEventListener("voiceschanged", report);
+    return () => {
+      cancelled = true;
+      window.speechSynthesis.removeEventListener("voiceschanged", report);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function speakExpression(text: string) {
+    if (!("speechSynthesis" in window)) {
+      setVoiceNote("呢个浏览器唔支持语音朗读，请换 Chrome / Edge。");
+      return;
+    }
+    await loadVoices();
+    const voice = findCantoneseVoice();
+    if (!voice) {
+      // 冇粤语语音就唔读，唔好用普通话顶替，读错仲衰过唔读。
+      setVoiceNote("未检测到粤语语音，已停止朗读（唔用普通话顶替）。请用 Chrome / Edge 打开，或在 Windows 设置 → 时间和语言 → 语音 里添加「中文（香港）」语音包后刷新。");
+      return;
+    }
     window.speechSynthesis.cancel();
+    activeAudio.current?.pause();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "yue-Hant-HK";
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
     utterance.rate = 0.85;
-    const voice = window.speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith("yue"));
-    if (voice) utterance.voice = voice;
     window.speechSynthesis.speak(utterance);
   }
 
@@ -493,6 +561,7 @@ export default function Home() {
         <div className="section-heading">
           <div><p className="eyebrow dark"><span>●</span> 地道表达</p><h2>普通话冇呢句，<br />粤语一讲就明。</h2></div>
           <p>冇谓、阴功呢类说法，普通话冇一对一嘅词，要成句记。每张卡有粤拼、普通话意思同例句，按喇叭听粤语朗读（用设备嘅粤语语音）。</p>
+          {voiceNote && <p className="voice-note" role="status">{voiceNote}</p>}
         </div>
         <div className="expression-grid">
           {expressions.map((item, index) => <article key={item.phrase}>

@@ -73,3 +73,4 @@ footer { padding:35px 6vw; background:var(--ink); color:white; display:flex; ali
 .expression-play:hover { background:var(--lime); }
 @media (max-width:850px) { .expression-grid { grid-template-columns:1fr 1fr; } }
 @media (max-width:540px) { .expression-grid { grid-template-columns:1fr; } .expression-grid h3 { font-size:32px; } }
+.voice-note { margin-top:14px; padding:12px 14px; background:#fff3cd; border:1px solid #d9b23c; color:#5c4a00 !important; font-size:13px; line-height:1.7; }
