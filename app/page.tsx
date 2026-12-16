@@ -158,6 +158,161 @@ const lazySounds = [
   { pattern: "-NG → -N", word: "香港", standard: "hoeng1 gong2", casual: "hoen1 gon2", tip: "-ng 在舌根收音；不要用舌尖的 -n 代替。" },
 ];
 
+// 地道表达：新一批表达直接往这个数组加，卡片会自动渲染。
+// phrase 用粤语正字，written 是聊天里常见的同音/简体写法，方便对照认字。
+const expressions = [
+  {
+    phrase: "冇谓",
+    written: "聊天常写：无位",
+    jyutping: "mou5 wai6",
+    meaning: "没必要、不值得、别白折腾",
+    example: "冇谓啦，唔使咁认真。",
+    exampleGloss: "没必要啦，不用这么认真。",
+    register: "日常口语",
+    note: "正字是「冇谓」，不是「无位」；「谓」在这里是“值得、犯得着”的意思。",
+  },
+  {
+    phrase: "冇事搞屎",
+    written: "聊天常写：无事搞屎",
+    jyutping: "mou5 si6 gaau2 si2",
+    meaning: "没事找事、自找麻烦",
+    example: "你冇事搞屎啊？明明已经搞掂咗。",
+    exampleGloss: "你没事找事啊？明明已经搞定了。",
+    register: "熟人玩笑 · 带粗俗",
+    note: "有「屎」字，只适合熟人之间调侃；正式场合改说「冇事揾事嚟搞」。",
+  },
+  {
+    phrase: "阴功",
+    written: "常说：阴功咯",
+    jyutping: "jam1 gung1",
+    meaning: "真惨、可怜、造孽啊",
+    example: "阴功，佢等咗成日都冇人嚟。",
+    exampleGloss: "真可怜，他等了一整天都没人来。",
+    register: "叹气 · 同情/调侃",
+    note: "听到惨事时叹一句「阴功」，语气可真同情，也可带点好笑的调侃。",
+  },
+  {
+    phrase: "唔该",
+    written: "唔该晒 = 非常感谢",
+    jyutping: "m4 goi1",
+    meaning: "麻烦你了；也用来谢人帮忙",
+    example: "唔该，俾杯水我。",
+    exampleGloss: "麻烦你，给我一杯水。",
+    register: "礼貌日常",
+    note: "普通话要分“请”和“谢谢”，粤语一句「唔该」两边都包：求人时讲，谢人服务时都讲。",
+  },
+  {
+    phrase: "唔抵",
+    written: "唔抵得 = 不服气、眼红",
+    jyutping: "m4 dai2",
+    meaning: "不划算、不值得",
+    example: "排两个钟买一杯嘢饮，唔抵啦。",
+    exampleGloss: "排两个小时买一杯喝的，不划算啦。",
+    register: "日常口语",
+    note: "「抵」一个字就讲清值不值；加个「得」变成「唔抵得」，意思转成不服气、见不得人好。",
+  },
+  {
+    phrase: "顶唔顺",
+    written: "顶唔顺啦 = 受不了啦",
+    jyutping: "ding2 m4 seon6",
+    meaning: "吃不消、受不了、撑不住",
+    example: "呢度热到顶唔顺，开冷气啦。",
+    exampleGloss: "这里热得受不了，开空调吧。",
+    register: "日常口语",
+    note: "字面是“顶不住、顺不过来”，热、累、吵、烦到极限都可以用。",
+  },
+  {
+    phrase: "心思思",
+    written: "心思思咁 = 一直惦记着",
+    jyutping: "sam1 si1 si1",
+    meaning: "心里惦记着、蠢蠢欲动想去做",
+    example: "佢成日心思思想去旅行。",
+    exampleGloss: "他整天惦记着想去旅行。",
+    register: "日常口语",
+    note: "普通话没有这个叠字说法；心里面有个念头一直转，就是心思思。",
+  },
+  {
+    phrase: "眼甘甘",
+    written: "眼甘甘望住 = 眼巴巴看着",
+    jyutping: "ngaan5 gam1 gam1",
+    meaning: "眼巴巴地看着、干看着没办法",
+    example: "最后一件蛋糕俾人买咗，佢眼甘甘望住。",
+    exampleGloss: "最后一块蛋糕被人买走了，他眼巴巴地看着。",
+    register: "日常口语",
+    note: "想吃、想拿、想帮手但轮不到自己，只能望住，就是眼甘甘。",
+  },
+  {
+    phrase: "牙烟",
+    written: "好牙烟 = 好危险",
+    jyutping: "ngaa4 jin1",
+    meaning: "危险、惊险、差一点出事",
+    example: "头先架车咁近，好牙烟。",
+    exampleGloss: "刚才那辆车那么近，好险。",
+    register: "日常口语",
+    note: "同牙齿和烟都没关系；险象环生、捏一把汗的场面，粤语讲牙烟。",
+  },
+  {
+    phrase: "坐定粒六",
+    written: "坐定粒六等 = 笃定地等",
+    jyutping: "co5 ding6 nap1 luk6",
+    meaning: "稳稳坐着等、胸有成竹不慌",
+    example: "你坐定粒六等我消息就得。",
+    exampleGloss: "你安安稳稳等我消息就行。",
+    register: "日常口语",
+    note: "来自骰子：粒六即骰子的六点，坐定了就不动；普通话没有这个画面感说法。",
+  },
+  {
+    phrase: "话唔埋",
+    written: "话唔埋㗎 = 说不准的",
+    jyutping: "waa6 m4 maai4",
+    meaning: "说不准、难说、未必",
+    example: "听日会唔会落雨？话唔埋㗎。",
+    exampleGloss: "明天会不会下雨？说不准的。",
+    register: "日常口语",
+    note: "字面是“话说不齐、说不埋口”，事情还没定，留一线就讲话唔埋。",
+  },
+  {
+    phrase: "大把世界",
+    written: "大把世界等你 = 机会多的是",
+    jyutping: "daai6 baa2 sai3 gaai3",
+    meaning: "机会多的是、前途广阔，不用吊死一处",
+    example: "呢份工唔啱就辞啦，大把世界。",
+    exampleGloss: "这份工作不合适就辞吧，机会多的是。",
+    register: "鼓励/劝人",
+    note: "字面是“一大把世界”，劝人别钻牛角尖时最常用。",
+  },
+  {
+    phrase: "食死猫",
+    written: "食咗只死猫 = 背了黑锅",
+    jyutping: "sik6 sei2 maau1",
+    meaning: "替人背黑锅、无辜受过",
+    example: "明明唔系我做，点解要我食死猫？",
+    exampleGloss: "明明不是我做的，为什么要我背黑锅？",
+    register: "日常口语",
+    note: "字面是“吃死猫”，冤枉气要硬吞下去，就是食死猫。",
+  },
+  {
+    phrase: "扮嘢",
+    written: "唔好扮嘢 = 别装了",
+    jyutping: "baan6 je5",
+    meaning: "装模作样、摆架子、装腔作势",
+    example: "识就识，唔识就唔好扮嘢。",
+    exampleGloss: "懂就懂，不懂就别装了。",
+    register: "熟人调侃",
+    note: "「嘢」是东西；扮嘢就是扮出个样子来。语气可轻可重，看场合。",
+  },
+  {
+    phrase: "湿湿碎",
+    written: "湿湿碎啦 = 小意思啦",
+    jyutping: "sap1 sap1 seoi3",
+    meaning: "小事一桩、小意思，不用放在心上",
+    example: "帮你搬两箱嘢啫，湿湿碎啦。",
+    exampleGloss: "帮你搬两箱东西而已，小意思啦。",
+    register: "日常口语",
+    note: "字面是“湿湿碎碎的小东西”，小到不值一提，所以讲湿湿碎。",
+  },
+];
+
 const quiz = [
   { prompt: "「銀行」里面的「行」点读？", options: ["haang4", "hong4", "hang6"], answer: 1, explain: "「銀行」属于行业义，读 hong4。" },
   { prompt: "边句写法更准确？", options: ["我係学校", "我喺學校", "我系學校"], answer: 1, explain: "讲所在位置要用「喺」；「係」表示“是”。" },
@@ -168,6 +323,10 @@ const quiz = [
   { prompt: "「氛圍」点读？", options: ["fan6 wai4", "fan1 wai4", "fun1 wai4"], answer: 1, explain: "「氛圍」读 fan1 wai4，「氛」是第一声。" },
   { prompt: "「翌日」点读？", options: ["jap6 jat6", "jik6 jat6", "joek6 jat6"], answer: 1, explain: "「翌」与「亦」同音，翌日读 jik6 jat6。" },
   { prompt: "「骨骼」边个读法正确？", options: ["gwat1 lok3", "gwat1 gaak3", "gwat6 gok3"], answer: 1, explain: "较适合学习和朗读的读法是 gwat1 gaak3，两个音节都是入声。" },
+  { prompt: "朋友话「冇谓啦」，佢系咩意思？", options: ["没有座位", "没必要、别折腾", "没味道"], answer: 1, explain: "「冇谓」读 mou5 wai6，意思是没必要、不值得，不是「无位」。" },
+  { prompt: "边句用「阴功」用得啱？", options: ["阴功，佢等咗成日都冇人嚟。", "阴功，我食咗饭。", "阴功，听日见。"], answer: 0, explain: "「阴功」是听到惨事时叹真惨、可怜。" },
+  { prompt: "「要我食死猫」系咩意思？", options: ["请我吃东西", "要我背黑锅", "要我养猫"], answer: 1, explain: "「食死猫」指替人背黑锅、无辜受过。" },
+  { prompt: "边个表达解作“机会多的是”？", options: ["大把世界", "坐定粒六", "湿湿碎"], answer: 0, explain: "「大把世界」劝人别吊死一处，机会多的是。" },
 ];
 
 export default function Home() {
@@ -187,6 +346,17 @@ export default function Home() {
     const audio = new Audio(src);
     activeAudio.current = audio;
     void audio.play();
+  }
+
+  function speakExpression(text: string) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "yue-Hant-HK";
+    utterance.rate = 0.85;
+    const voice = window.speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith("yue"));
+    if (voice) utterance.voice = voice;
+    window.speechSynthesis.speak(utterance);
   }
 
   function choose(index: number) {
@@ -216,7 +386,7 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#top" aria-label="粤字醒首页"><span>粵</span> 粤字醒</a>
         <nav aria-label="主导航">
-          <a href="#learn">识字</a><a href="#mistakes">避错</a><a href="#quiz">挑战</a>
+          <a href="#learn">识字</a><a href="#mistakes">避错</a><a href="#expressions">地道表达</a><a href="#quiz">挑战</a>
         </nav>
         <a className="nav-cta" href="#quiz">今日开练 <span>↗</span></a>
       </header>
@@ -243,7 +413,7 @@ export default function Home() {
       </section>
 
       <section className="ticker" aria-label="学习重点">
-        <span>多音字</span><b>◆</b><span>正字辨析</span><b>◆</b><span>粤拼声调</span><b>◆</b><span>生活例句</span><b>◆</b><span>每日挑战</span>
+        <span>多音字</span><b>◆</b><span>正字辨析</span><b>◆</b><span>粤拼声调</span><b>◆</b><span>生活例句</span><b>◆</b><span>地道表达</span><b>◆</b><span>每日挑战</span>
       </section>
 
       <section className="lesson section" id="learn">
@@ -315,6 +485,29 @@ export default function Home() {
               <p className="mouth-tip">{item.tip}</p>
             </article>)}
           </div>
+        </div>
+      </section>
+
+
+      <section className="expressions section" id="expressions">
+        <div className="section-heading">
+          <div><p className="eyebrow dark"><span>●</span> 地道表达</p><h2>普通话冇呢句，<br />粤语一讲就明。</h2></div>
+          <p>冇谓、阴功呢类说法，普通话冇一对一嘅词，要成句记。每张卡有粤拼、普通话意思同例句，按喇叭听粤语朗读（用设备嘅粤语语音）。</p>
+        </div>
+        <div className="expression-grid">
+          {expressions.map((item, index) => <article key={item.phrase}>
+            <div className="expression-top"><span className="card-index">{String(index + 1).padStart(2, "0")}</span><span className="register">{item.register}</span></div>
+            <h3>{item.phrase}</h3>
+            <p className="expression-jyutping">{item.jyutping}</p>
+            <p className="written">{item.written}</p>
+            <p className="meaning">{item.meaning}</p>
+            <div className="expression-example">
+              <b>{item.example}</b>
+              <span>{item.exampleGloss}</span>
+            </div>
+            <p className="expression-note">{item.note}</p>
+            <button className="expression-play" onClick={() => speakExpression(item.example)} aria-label={`听${item.phrase}例句的粤语朗读`}>▶ 听例句</button>
+          </article>)}
         </div>
       </section>
 

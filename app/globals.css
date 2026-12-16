@@ -54,3 +54,22 @@ footer { padding:35px 6vw; background:var(--ink); color:white; display:flex; ali
 @media (max-width:850px) { nav { display:none; }.hero { grid-template-columns:1fr; padding-top:50px; }.hero-stage { height:430px; }.big-char { font-size:260px; }.section { padding:80px 5vw; }.section-heading { align-items:start; flex-direction:column; }.section-heading > p { width:auto; }.word-workbench { grid-template-columns:1fr; }.word-focus { min-height:280px; }.word-focus strong { font-size:120px; }.mistake-grid { grid-template-columns:1fr; }.mistake-grid article:nth-child(2) { transform:none; }.pronunciation-block,.lazy-block { grid-template-columns:1fr; gap:40px; }.lazy-block { padding:38px; }.quiz-section { grid-template-columns:1fr; }.quiz-mark { display:none; } }
 @media (max-width:540px) { .topbar { height:64px; }.nav-cta { font-size:0; padding:10px 12px; }.nav-cta span { font-size:18px; margin:0; }.hero { padding:42px 5vw 55px; }.hero-actions { align-items:flex-start; flex-direction:column; }.hero-stage { height:370px; }.big-char { font-size:220px; left:6%; }.reading-card { min-width:130px; padding:11px 14px; }.card-a { top:47%; }.stage-caption { display:none; }.ticker { justify-content:flex-start; gap:26px; padding:0 20px; white-space:nowrap; }.section-heading h2,.quiz-intro h2 { font-size:42px; }.word-tabs button { padding:12px; }.word-tabs span { font-size:34px; }.word-tabs small { display:none; }.reading-list article { grid-template-columns:32px 1fr 40px; padding:20px 16px; }.example { grid-column:2; }.play { grid-column:3; grid-row:1 / span 2; }.pronunciation-block { margin-top:70px; }.trap-list article { grid-template-columns:72px 1fr 38px; gap:14px; padding:15px 0; }.trap-char { width:68px; height:75px; font-size:40px; }.lazy-block { margin-top:70px; padding:28px 18px; }.lazy-labels,.lazy-list article { grid-template-columns:1.05fr 1fr 1fr; }.lazy-list article { min-height:120px; }.lazy-word strong { font-size:20px; }.lazy-list article > p { font-size:11px; }.mouth-tip { display:block!important; position:static; margin-top:9px!important; padding:8px!important; }.quiz-card { padding:25px 18px; }.feedback { grid-template-columns:1fr auto; }.feedback strong { grid-column:1 / -1; }footer { align-items:flex-start; flex-wrap:wrap; }footer .brand + p { flex-basis:60%; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+.expressions { background:#fffdf7; }
+.expression-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.expression-grid article { background:var(--paper); border:1px solid #c8c9c3; padding:26px; border-radius:4px 18px 4px 4px; display:flex; flex-direction:column; }
+.expression-grid article:nth-child(3n+2) { background:#eef7c8; }
+.expression-grid article:nth-child(3n) { background:#ffe9e2; }
+.expression-top { display:flex; justify-content:space-between; align-items:center; }
+.register { font-size:11px; font-weight:800; border:1px solid var(--ink); border-radius:999px; padding:4px 10px; background:white; }
+.expression-grid h3 { margin:18px 0 2px; font-size:38px; letter-spacing:-.03em; }
+.expression-jyutping { margin:0; color:#5b7810; font:bold 14px ui-monospace,monospace; }
+.written { margin:8px 0 0; color:#8b9295; font-size:12px; }
+.meaning { margin:14px 0 0; font-weight:850; font-size:16px; line-height:1.5; }
+.expression-example { margin-top:16px; padding:14px; background:white; border:1px solid #d6d7d1; }
+.expression-example b { display:block; font-size:16px; line-height:1.6; }
+.expression-example span { display:block; margin-top:6px; color:#778087; font-size:12px; line-height:1.6; }
+.expression-note { margin:14px 0 18px; color:#59636a; font-size:12px; line-height:1.7; flex:1; }
+.expression-play { align-self:flex-start; border:1px solid var(--ink); background:white; border-radius:999px; padding:9px 16px; font-weight:850; font-size:13px; cursor:pointer; }
+.expression-play:hover { background:var(--lime); }
+@media (max-width:850px) { .expression-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:540px) { .expression-grid { grid-template-columns:1fr; } .expression-grid h3 { font-size:32px; } }
