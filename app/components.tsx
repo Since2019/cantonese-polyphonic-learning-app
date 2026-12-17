@@ -7,6 +7,7 @@ import {
   pronunciationTraps,
   lazySounds,
   expressions,
+  lookalikes,
   quiz,
 } from "./data";
 
@@ -103,7 +104,7 @@ export function useCantoneseAudio() {
 }
 
 export function HeroSoundButton() {
-  const { playCantonese } = useCantoneseAudio();
+  const { playCantonese, speakExpression } = useCantoneseAudio();
   return (
     <button className="sound-button" onClick={() => playCantonese("/audio/hero.mp3")}>
       ◖)) <span>聽聽粵語</span>
@@ -175,9 +176,30 @@ export function MistakesSection() {
             </article>)}
           </div>
         </div>
+
+        <div className="lookalike-block">
+          <div className="pronunciation-heading">
+            <p><span>03</span> 形近字辨音</p>
+            <h3>樣子差唔多，<br />讀音唔好撈亂。</h3>
+            <p className="lazy-note">普通話同音嘅字，粵語往往分得清清楚楚。撳▶聽粵語朗讀。</p>
+          </div>
+          <div className="lookalike-grid">
+            {lookalikes.map((pair) => <article key={pair.a.word + pair.b.word}>
+              {[pair.a, pair.b].map((item) => <div className="lookalike-row" key={item.word}>
+                <span className="lookalike-char">{item.char}</span>
+                <div className="lookalike-copy">
+                  <h4>{item.word} <small>{item.wordJyutping}</small></h4>
+                  <p>{item.meaning}</p><p className="en en-light">{item.meaningEn}</p>
+                </div>
+                <button className="trap-play" onClick={() => speakExpression(item.word)} aria-label={`聽${item.word}的粵語朗讀`}>▶</button>
+              </div>)}
+              <p className="lookalike-note">{pair.note}<span className="en en-light">{pair.noteEn}</span></p>
+            </article>)}
+          </div>
+        </div>
         <div className="lazy-block">
           <div className="lazy-heading">
-            <p><span>03</span> 懶音對照</p>
+            <p><span>04</span> 懶音對照</p>
             <h3>講快可以，<br />咬字都要清。</h3>
             <p className="lazy-note">口音會隨地區和世代變化；這裏以朗讀、播音時較完整的粵拼作練習目標。</p>
           </div>
@@ -201,7 +223,7 @@ export function ExpressionsSection({ level }: { level?: number }) {
       <section className="expressions section" id="expressions">
         <div className="section-heading">
           <div><p className="eyebrow dark"><span>●</span> 地道表達</p><h2>普通話冇呢句，<br />粵語一講就明。</h2></div>
-          <p>冇謂、陰功呢類説法，普通話冇一對一嘅詞，要成句記。每張卡有粵拼、普通話意思同例句，按喇叭聽粵語朗讀（用設備嘅粵語語音）。</p>
+          <p>冇謂、陰功呢類說法，普通話冇一對一嘅詞，要成句記。每張卡有粵拼、普通話意思同例句，按喇叭聽粵語朗讀（用設備嘅粵語語音）。</p>
           {voiceNote && <p className="voice-note" role="status">{voiceNote}</p>}
         </div>
         <div className="expression-grid">

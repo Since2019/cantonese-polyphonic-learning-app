@@ -186,11 +186,11 @@ export const expressions = [
     example: "你冇事搞屎啊？明明已經搞掂咗。",
     exampleGloss: "你沒事找事啊？明明已經搞定了。", exampleGlossEn: "Why make trouble for yourself? It was already sorted.",
     register: "熟人玩笑 · 帶粗俗",
-    note: "有「屎」字，只適合熟人之間調侃；正式場合改説「冇事揾事嚟搞」。", noteEn: "Contains a crude word; only for teasing among close friends. Use 冇事揾事嚟搞 in formal settings.",
+    note: "有「屎」字，只適合熟人之間調侃；正式場合改說「冇事搵事嚟搞」。", noteEn: "Contains a crude word; only for teasing among close friends. Use 冇事搵事嚟搞 in formal settings.",
   },
   {
     phrase: "陰功", level: 2, rank: 6,
-    written: "常説：陰功咯",
+    written: "常說：陰功咯",
     jyutping: "jam1 gung1",
     meaning: "真慘、可憐、造孽啊", meaningEn: "Poor thing, how miserable, what a pity",
     example: "陰功，佢等咗成日都冇人嚟。",
@@ -200,7 +200,7 @@ export const expressions = [
   },
   {
     phrase: "唔該", level: 1, rank: 1,
-    written: "唔該曬 = 非常感謝",
+    written: "唔該晒 = 非常感謝",
     jyutping: "m4 goi1",
     meaning: "麻煩你了；也用來謝人幫忙", meaningEn: "Please / excuse me; also thanks for a service",
     example: "唔該，俾杯水我。",
@@ -236,7 +236,7 @@ export const expressions = [
     example: "佢成日心思思想去旅行。",
     exampleGloss: "他整天惦記着想去旅行。", exampleGlossEn: "He keeps thinking about going travelling all day.",
     register: "日常口語",
-    note: "普通話沒有這個疊字説法；心裏面有個念頭一直轉，就是心思思。", noteEn: "Mandarin has no such reduplicated form; a thought going round in your heart is 心思思.",
+    note: "普通話沒有這個疊字說法；心裏面有個念頭一直轉，就是心思思。", noteEn: "Mandarin has no such reduplicated form; a thought going round in your heart is 心思思.",
   },
   {
     phrase: "眼甘甘", level: 2, rank: 9,
@@ -266,17 +266,17 @@ export const expressions = [
     example: "你坐定粒六等我消息就得。",
     exampleGloss: "你安安穩穩等我消息就行。", exampleGlossEn: "Just sit tight and wait for my news.",
     register: "日常口語",
-    note: "來自骰子：粒六即骰子的六點，坐定了就不動；普通話沒有這個畫面感説法。", noteEn: "From dice: 粒六 is the six face; once seated, you do not move. Mandarin has no such image.",
+    note: "來自骰子：粒六即骰子的六點，坐定了就不動；普通話沒有這個畫面感說法。", noteEn: "From dice: 粒六 is the six face; once seated, you do not move. Mandarin has no such image.",
   },
   {
     phrase: "話唔埋", level: 2, rank: 10,
-    written: "話唔埋㗎 = 説不準的",
+    written: "話唔埋㗎 = 說不準的",
     jyutping: "waa6 m4 maai4",
-    meaning: "説不準、難説、未必", meaningEn: "Hard to say, not necessarily, who knows",
+    meaning: "說不準、難說、未必", meaningEn: "Hard to say, not necessarily, who knows",
     example: "聽日會唔會落雨？話唔埋㗎。",
-    exampleGloss: "明天會不會下雨？説不準的。", exampleGlossEn: "Will it rain tomorrow? Hard to say.",
+    exampleGloss: "明天會不會下雨？說不準的。", exampleGlossEn: "Will it rain tomorrow? Hard to say.",
     register: "日常口語",
-    note: "字面是“話説不齊、説不埋口”，事情還沒定，留一線就講話唔埋。", noteEn: "Literally 'the words do not close up'; when things are undecided, leave room with 話唔埋.",
+    note: "字面是“話說不齊、說不埋口”，事情還沒定，留一線就講話唔埋。", noteEn: "Literally 'the words do not close up'; when things are undecided, leave room with 話唔埋.",
   },
   {
     phrase: "大把世界", level: 1, rank: 5,
@@ -293,7 +293,7 @@ export const expressions = [
     written: "食咗只死貓 = 背了黑鍋",
     jyutping: "sik6 sei2 maau1",
     meaning: "替人背黑鍋、無辜受過", meaningEn: "Taking the blame for someone else",
-    example: "明明唔系我做，點解要我食死貓？",
+    example: "明明唔係我做，點解要我食死貓？",
     exampleGloss: "明明不是我做的，為什麼要我背黑鍋？", exampleGlossEn: "I clearly did not do it, why should I take the blame?",
     register: "日常口語",
     note: "字面是“吃死貓”，冤枉氣要硬吞下去，就是食死貓。", noteEn: "Literally 'eating a dead cat'; swallowing an injustice is 食死貓.",
@@ -330,19 +330,43 @@ export const expressions = [
   },
 ];
 
+// 形近字：樣子相近、普通話同音或近音，粵語讀音（或意思）唔同，唔好撈亂。
+export const lookalikes = [
+  {
+    a: { char: "函", word: "函數", jyutping: "haam4", wordJyutping: "haam4 sou3", meaning: "數學／程式入面嘅 function", meaningEn: "function (maths / programming)" },
+    b: { char: "涵", word: "涵管", jyutping: "haam4", wordJyutping: "haam4 gun2", meaning: "埋喺地下排水嘅管；涵蓋、內涵都用呢個", meaningEn: "culvert pipe; also 涵蓋 (cover) and 內涵 (connotation)" },
+    note: "呢對粵語同音，都讀 haam4，靠意思分：函係信件、函數；涵有水字邊，講包容、涵蓋。", noteEn: "Same Cantonese sound (haam4); tell them apart by meaning — 涵 has the water radical and means to contain or cover.",
+  },
+  {
+    a: { char: "摜", word: "摜蛋", jyutping: "gwaan3", wordJyutping: "gwaan3 daan2", meaning: "撲克牌遊戲（簡體寫掼蛋）；摜係用力擲、摔", meaningEn: "Guandan, the card game (掼蛋 in simplified); 摜 means to hurl down" },
+    b: { char: "灌", word: "灌水", jyutping: "gun3", wordJyutping: "gun3 seoi2", meaning: "注水入去；網上指發無意義嘅帖", meaningEn: "to pour water in; online, to spam meaningless posts" },
+    note: "普通話都讀 guàn，粵語分得清：摜蛋 gwaan3（有 -aa-），灌水 gun3。提手邊係擲，水字邊係注水。", noteEn: "Both guàn in Mandarin, but Cantonese splits them: gwaan3 vs gun3. Hand radical = throw, water radical = pour.",
+  },
+  {
+    a: { char: "益", word: "益處", jyutping: "jik1", wordJyutping: "jik1 cyu3", meaning: "好處、有利嘅地方", meaningEn: "benefit, advantage" },
+    b: { char: "溢", word: "溢出", jyutping: "jat6", wordJyutping: "jat6 ceot1", meaning: "滿到流出嚟；程式入面 overflow", meaningEn: "to overflow (including programming overflow)" },
+    note: "普通話都讀 yì，粵語完全唔同：益 jik1、溢 jat6。溢有水字邊，水滿先會溢。", noteEn: "Both yì in Mandarin; in Cantonese 益 is jik1 and 溢 is jat6. The water radical overflows.",
+  },
+  {
+    a: { char: "易", word: "交易", jyutping: "jik6", wordJyutping: "gaau1 jik6", meaning: "買賣、交換嗰陣讀 jik6", meaningEn: "trade, transaction — read jik6 here" },
+    b: { char: "易", word: "容易", jyutping: "ji6", wordJyutping: "jung4 ji6", meaning: "唔難嗰陣讀 ji6", meaningEn: "easy — read ji6 here" },
+    note: "同一個「易」字兩個音：交易、貿易讀 jik6，容易、輕易讀 ji6。唔好用普通話 yì 一音走天涯。", noteEn: "One character, two Cantonese readings: jik6 for trade, ji6 for easy. Mandarin yì covers both.",
+  },
+];
+
 export const quiz = [
   { prompt: "「銀行」裏面的「行」點讀？", promptEn: "How is 行 read in 銀行 (bank)?", options: ["haang4", "hong4", "hang6"], answer: 1, explain: "「銀行」屬於行業義，讀 hong4。", explainEn: "銀行 uses the trade sense, read hong4." },
   { prompt: "邊句寫法更準確？", promptEn: "Which sentence is written more correctly?", options: ["我係學校", "我喺學校", "我系學校"], answer: 1, explain: "講所在位置要用「喺」；「係」表示“是”。", explainEn: "Use 喺 for location; 係 means 'to be'." },
   { prompt: "「音樂」裏面的「樂」點讀？", promptEn: "How is 樂 read in 音樂 (music)?", options: ["lok6", "ngok6", "zoek6"], answer: 1, explain: "表示音樂、樂器時，「樂」讀 ngok6。", explainEn: "For music and instruments, 樂 is ngok6." },
   { prompt: "「閃爍」裏面的「爍」點讀？", promptEn: "How is 爍 read in 閃爍 (to twinkle)?", options: ["lok6", "soek3", "zoek6"], answer: 1, explain: "「閃爍」讀 sim2 soek3，「爍」是短促的入聲字。", explainEn: "閃爍 is sim2 soek3; 爍 is a short checked syllable." },
-  { prompt: "「打折」同「摺疊」的字音順序系？", promptEn: "What is the order of readings in 打折 and 摺疊?", options: ["zit3、zip3", "zip3、zit3", "zit6、zip6"], answer: 0, explain: "打折讀 daa2 zit3；摺疊讀 zip3 dip6。簡體都可見「折」，繁體字形會分開。", explainEn: "打折 is daa2 zit3; 摺疊 is zip3 dip6. Simplified merges them, traditional separates the forms." },
-  { prompt: "邊個先系「香港」較完整的讀音？", promptEn: "Which is the fuller reading of 香港 (Hong Kong)?", options: ["hoen1 gon2", "hoeng1 gong2", "hong1 gong2"], answer: 1, explain: "較完整讀法是 hoeng1 gong2，要保留兩個 -ng 韻尾。", explainEn: "The fuller reading is hoeng1 gong2, keeping both -ng endings." },
+  { prompt: "「打折」同「摺疊」的字音順序係？", promptEn: "What is the order of readings in 打折 and 摺疊?", options: ["zit3、zip3", "zip3、zit3", "zit6、zip6"], answer: 0, explain: "打折讀 daa2 zit3；摺疊讀 zip3 dip6。簡體都可見「折」，繁體字形會分開。", explainEn: "打折 is daa2 zit3; 摺疊 is zip3 dip6. Simplified merges them, traditional separates the forms." },
+  { prompt: "邊個先係「香港」較完整的讀音？", promptEn: "Which is the fuller reading of 香港 (Hong Kong)?", options: ["hoen1 gon2", "hoeng1 gong2", "hong1 gong2"], answer: 1, explain: "較完整讀法是 hoeng1 gong2，要保留兩個 -ng 韻尾。", explainEn: "The fuller reading is hoeng1 gong2, keeping both -ng endings." },
   { prompt: "「氛圍」點讀？", promptEn: "How is 氛圍 (atmosphere) read?", options: ["fan6 wai4", "fan1 wai4", "fun1 wai4"], answer: 1, explain: "「氛圍」讀 fan1 wai4，「氛」是第一聲。", explainEn: "氛圍 is fan1 wai4; 氛 is tone 1." },
   { prompt: "「翌日」點讀？", promptEn: "How is 翌日 (the next day) read?", options: ["jap6 jat6", "jik6 jat6", "joek6 jat6"], answer: 1, explain: "「翌」與「亦」同音，翌日讀 jik6 jat6。", explainEn: "翌 sounds like 亦; 翌日 is jik6 jat6." },
   { prompt: "「骨骼」邊個讀法正確？", promptEn: "Which reading of 骨骼 (skeleton) is correct?", options: ["gwat1 lok3", "gwat1 gaak3", "gwat6 gok3"], answer: 1, explain: "較適合學習和朗讀的讀法是 gwat1 gaak3，兩個音節都是入聲。", explainEn: "The reading for learning and reading aloud is gwat1 gaak3; both syllables are checked." },
-  { prompt: "朋友話「冇謂啦」，佢系咩意思？", promptEn: "A friend says 冇謂啦. What do they mean?", options: ["沒有座位", "沒必要、別折騰", "沒味道"], answer: 1, explain: "「冇謂」讀 mou5 wai6，意思是沒必要、不值得，不是「無位」。", explainEn: "冇謂 is mou5 wai6, meaning no need / not worth it, not 'no seat'." },
+  { prompt: "朋友話「冇謂啦」，佢係咩意思？", promptEn: "A friend says 冇謂啦. What do they mean?", options: ["沒有座位", "沒必要、別折騰", "沒味道"], answer: 1, explain: "「冇謂」讀 mou5 wai6，意思是沒必要、不值得，不是「無位」。", explainEn: "冇謂 is mou5 wai6, meaning no need / not worth it, not 'no seat'." },
   { prompt: "邊句用「陰功」用得啱？", promptEn: "Which sentence uses 陰功 correctly?", options: ["陰功，佢等咗成日都冇人嚟。", "陰功，我食咗飯。", "陰功，聽日見。"], answer: 0, explain: "「陰功」是聽到慘事時嘆真慘、可憐。", explainEn: "陰功 is sighed on hearing something sad: poor thing." },
-  { prompt: "「要我食死貓」系咩意思？", promptEn: "What does 要我食死貓 mean?", options: ["請我吃東西", "要我背黑鍋", "要我養貓"], answer: 1, explain: "「食死貓」指替人背黑鍋、無辜受過。", explainEn: "食死貓 means taking the blame for someone else." },
+  { prompt: "「要我食死貓」係咩意思？", promptEn: "What does 要我食死貓 mean?", options: ["請我吃東西", "要我背黑鍋", "要我養貓"], answer: 1, explain: "「食死貓」指替人背黑鍋、無辜受過。", explainEn: "食死貓 means taking the blame for someone else." },
   { prompt: "邊個表達解作“機會多的是”？", promptEn: "Which expression means 'plenty of opportunities'?", options: ["大把世界", "坐定粒六", "濕濕碎"], answer: 0, explain: "「大把世界」勸人別吊死一處，機會多的是。", explainEn: "大把世界: do not fixate on one place, opportunities are everywhere." },
 ];
 

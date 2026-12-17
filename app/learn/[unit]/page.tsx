@@ -80,7 +80,7 @@ export default async function UnitPage({
           </>
         ) : (
           <>
-            <p>四個單元全部行完，醒目曬！</p>
+            <p>四個單元全部行完，醒目晒！</p>
             <a className="primary-button" href="/#units">
               返去揀單元再練 <span>↻</span>
             </a>
