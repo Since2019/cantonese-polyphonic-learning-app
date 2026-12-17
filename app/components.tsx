@@ -104,7 +104,7 @@ export function useCantoneseAudio() {
 }
 
 export function HeroSoundButton() {
-  const { playCantonese, speakExpression } = useCantoneseAudio();
+  const { playCantonese } = useCantoneseAudio();
   return (
     <button className="sound-button" onClick={() => playCantonese("/audio/hero.mp3")}>
       ◖)) <span>聽聽粵語</span>
@@ -143,7 +143,7 @@ export function PolyphonicSection() {
 }
 
 export function MistakesSection() {
-  const { playCantonese } = useCantoneseAudio();
+  const { playCantonese, speakExpression } = useCantoneseAudio();
   return (
       <section className="mistakes section" id="mistakes">
         <div className="section-heading light">
