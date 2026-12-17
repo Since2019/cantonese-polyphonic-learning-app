@@ -81,3 +81,21 @@ footer { padding:35px 6vw; background:var(--ink); color:white; display:flex; ali
 .expression-note .en, .mouth-tip .en { margin-top:6px; }
 .quiz-prompt-en { margin:-16px 0 24px; font-size:13px; }
 .feedback .en { color:inherit; opacity:.75; }
+.unit-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.unit-card { background:#fffdf7; border:1px solid #c8c9c3; padding:30px; border-radius:4px 20px 4px 4px; display:flex; flex-direction:column; }
+.unit-card:nth-child(2) { background:#eef7c8; }
+.unit-card:nth-child(3) { background:#ffe9e2; }
+.unit-card:nth-child(4) { background:#e3e9ff; }
+.unit-top { display:flex; justify-content:space-between; align-items:center; }
+.unit-meta { font-size:11px; font-weight:800; border:1px solid var(--ink); border-radius:999px; padding:4px 10px; background:white; }
+.unit-card h3 { margin:20px 0 0; font-size:32px; letter-spacing:-.03em; }
+.unit-title-en { margin-top:4px; font-size:13px; }
+.unit-desc { margin:16px 0 0; color:#454f55; line-height:1.8; font-size:15px; }
+.unit-start { margin-top:24px; align-self:flex-start; }
+.unit-hero { padding:64px 6vw 8px; }
+.unit-back { display:inline-block; margin-bottom:26px; font-weight:850; font-size:13px; border-bottom:1px solid var(--ink); }
+.unit-title { font-size:clamp(40px,5.5vw,72px); }
+.unit-hero-en { font-size:15px; margin-top:12px; }
+.unit-next { padding:70px 6vw 90px; text-align:center; }
+.unit-next p { color:#59636a; font-weight:750; margin-bottom:22px; }
+@media (max-width:850px) { .unit-grid { grid-template-columns:1fr; } }

@@ -1,0 +1,280 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  words,
+  mistakes,
+  pronunciationTraps,
+  lazySounds,
+  expressions,
+  quiz,
+} from "./data";
+
+export function useCantoneseAudio() {
+  const [voiceNote, setVoiceNote] = useState("");
+  const activeAudio = useRef<HTMLAudioElement | null>(null);
+
+  function playCantonese(src: string) {
+    activeAudio.current?.pause();
+    const audio = new Audio(src);
+    activeAudio.current = audio;
+    void audio.play();
+  }
+
+  function findCantoneseVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    const score = (voice: SpeechSynthesisVoice) => {
+      const lang = voice.lang.toLowerCase().replace("_", "-");
+      const name = voice.name.toLowerCase();
+      if (lang.startsWith("yue")) return 4;
+      if (lang === "zh-hk" || lang.startsWith("zh-hk-")) return 3;
+      if (name.includes("cantonese") || name.includes("粵語") || name.includes("粤语")) return 2;
+      if (name.includes("hong kong") || name.includes("香港")) return 1;
+      return 0;
+    };
+    return voices
+      .map((voice) => ({ voice, score: score(voice) }))
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score)[0]?.voice;
+  }
+
+  function loadVoices(): Promise<void> {
+    return new Promise((resolve) => {
+      if (window.speechSynthesis.getVoices().length > 0) {
+        resolve();
+        return;
+      }
+      const timer = window.setTimeout(resolve, 1500);
+      window.speechSynthesis.addEventListener(
+        "voiceschanged",
+        () => {
+          window.clearTimeout(timer);
+          resolve();
+        },
+        { once: true },
+      );
+    });
+  }
+
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    let cancelled = false;
+    const report = async () => {
+      await loadVoices();
+      if (cancelled) return;
+      const voice = findCantoneseVoice();
+      setVoiceNote(
+        voice
+          ? `粤语语音已就绪：${voice.name}（${voice.lang}）`
+          : "未检测到粤语语音：请用 Chrome / Edge 打开，或在 Windows 设置里添加「中文（香港）」语音包。冇粤语语音时唔会用普通话顶替。",
+      );
+    };
+    void report();
+    window.speechSynthesis.addEventListener("voiceschanged", report);
+    return () => {
+      cancelled = true;
+      window.speechSynthesis.removeEventListener("voiceschanged", report);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function speakExpression(text: string) {
+    if (!("speechSynthesis" in window)) {
+      setVoiceNote("呢个浏览器唔支持语音朗读，请换 Chrome / Edge。");
+      return;
+    }
+    await loadVoices();
+    const voice = findCantoneseVoice();
+    if (!voice) {
+      // 冇粤语语音就唔读，唔好用普通话顶替，读错仲衰过唔读。
+      setVoiceNote("未检测到粤语语音，已停止朗读（唔用普通话顶替）。请用 Chrome / Edge 打开，或在 Windows 设置 → 时间和语言 → 语音 里添加「中文（香港）」语音包后刷新。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    activeAudio.current?.pause();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+    utterance.rate = 0.85;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  return { playCantonese, speakExpression, voiceNote };
+}
+
+export function HeroSoundButton() {
+  const { playCantonese } = useCantoneseAudio();
+  return (
+    <button className="sound-button" onClick={() => playCantonese("/audio/hero.mp3")}>
+      ◖)) <span>听听粤语</span>
+    </button>
+  );
+}
+
+export function PolyphonicSection() {
+  const [activeWord, setActiveWord] = useState(0);
+  const { playCantonese } = useCantoneseAudio();
+  const word = words[activeWord];
+  return (
+      <section className="lesson section" id="learn">
+        <div className="section-heading">
+          <div><p className="eyebrow dark"><span>●</span> 今日重点</p><h2>睇清语境，<br />自然读得啱。</h2></div>
+          <p>点选汉字，比较它在不同词语里的读音。按小喇叭，还可以听整组词语。</p>
+        </div>
+        <div className="word-tabs" role="tablist" aria-label="选择多音字">
+          {words.map((item, index) => <button role="tab" aria-selected={activeWord === index} key={item.char} onClick={() => setActiveWord(index)}><span>{item.char}</span><small>0{index + 1}</small></button>)}
+        </div>
+        <div className="word-workbench">
+          <div className="word-focus"><span className="focus-label">多音字档案</span><strong>{word.char}</strong><p>{word.note}</p><p className="en en-light">{word.noteEn}</p></div>
+          <div className="reading-list">
+            {word.readings.map((reading, index) => (
+              <article key={reading.jyutping}>
+                <span className="reading-num">0{index + 1}</span>
+                <div><p className="jyutping">{reading.jyutping}</p><h3>{reading.label}</h3><p>{reading.gloss}</p><p className="en">{reading.glossEn}</p></div>
+                <div className="example"><span>例词</span><b>{reading.example}</b></div>
+                <button className="play" aria-label={`播放${reading.example}的粤语录音`} onClick={() => playCantonese(reading.audio)}>▶</button>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+  );
+}
+
+export function MistakesSection() {
+  const { playCantonese } = useCantoneseAudio();
+  return (
+      <section className="mistakes section" id="mistakes">
+        <div className="section-heading light">
+          <div><p className="eyebrow"><span>●</span> 眼利训练</p><h2>唔好贪同音，<br />写错第二个字。</h2></div>
+          <p>口语听落一样，写出来未必一样。认住字义，比死记字形更有效。</p>
+        </div>
+        <div className="mistake-grid">
+          {mistakes.map((item, index) => <article key={item.title}>
+            <div className="card-index">0{index + 1}</div><h3>{item.title}</h3>
+            <p className="wrong"><span>×</span>{item.wrong}</p><p className="right"><span>✓</span>{item.right}</p>
+            <p className="tip">{item.tip}</p><p className="en">{item.tipEn}</p>
+          </article>)}
+        </div>
+        <div className="pronunciation-block">
+          <div className="pronunciation-heading">
+            <p><span>02</span> 读音陷阱</p>
+            <h3>望落熟口熟面，<br />开口先知读错。</h3>
+          </div>
+          <div className="trap-list">
+            {pronunciationTraps.map((item) => <article key={item.char}>
+              <button className="trap-char" onClick={() => playCantonese(item.audio)} aria-label={`播放${item.char}字粤语例词`}>
+                {item.char}<small>{item.traditional === item.char ? "" : `繁：${item.traditional}`}</small>
+              </button>
+              <div className="trap-copy">
+                <p className="trap-jyutping">{item.jyutping}</p>
+                <h4>{item.example}</h4>
+                <p>{item.reminder}</p><p className="en en-light">{item.reminderEn}</p>
+              </div>
+              <button className="trap-play" onClick={() => playCantonese(item.audio)} aria-label={`听${item.example}的粤语录音`}>▶</button>
+            </article>)}
+          </div>
+        </div>
+        <div className="lazy-block">
+          <div className="lazy-heading">
+            <p><span>03</span> 懒音对照</p>
+            <h3>讲快可以，<br />咬字都要清。</h3>
+            <p className="lazy-note">口音会随地区和世代变化；这里以朗读、播音时较完整的粤拼作练习目标。</p>
+          </div>
+          <div className="lazy-list">
+            <div className="lazy-labels"><span>字词</span><span>完整读音</span><span>常见省音</span></div>
+            {lazySounds.map((item) => <article key={item.word}>
+              <div className="lazy-word"><small>{item.pattern}</small><strong>{item.word}</strong></div>
+              <p className="standard"><span>✓</span>{item.standard}</p>
+              <p className="casual"><span>→</span>{item.casual}</p>
+              <p className="mouth-tip">{item.tip}<span className="en">{item.tipEn}</span></p>
+            </article>)}
+          </div>
+        </div>
+      </section>
+  );
+}
+
+export function ExpressionsSection() {
+  const { speakExpression, voiceNote } = useCantoneseAudio();
+  return (
+      <section className="expressions section" id="expressions">
+        <div className="section-heading">
+          <div><p className="eyebrow dark"><span>●</span> 地道表达</p><h2>普通话冇呢句，<br />粤语一讲就明。</h2></div>
+          <p>冇谓、阴功呢类说法，普通话冇一对一嘅词，要成句记。每张卡有粤拼、普通话意思同例句，按喇叭听粤语朗读（用设备嘅粤语语音）。</p>
+          {voiceNote && <p className="voice-note" role="status">{voiceNote}</p>}
+        </div>
+        <div className="expression-grid">
+          {expressions.map((item, index) => <article key={item.phrase}>
+            <div className="expression-top"><span className="card-index">{String(index + 1).padStart(2, "0")}</span><span className="register">{item.register}</span></div>
+            <h3>{item.phrase}</h3>
+            <p className="expression-jyutping">{item.jyutping}</p>
+            <p className="written">{item.written}</p>
+            <p className="meaning">{item.meaning}</p><p className="en meaning-en">{item.meaningEn}</p>
+            <div className="expression-example">
+              <b>{item.example}</b>
+              <span>{item.exampleGloss}</span><span className="en">{item.exampleGlossEn}</span>
+            </div>
+            <p className="expression-note">{item.note}<span className="en">{item.noteEn}</span></p>
+            <button className="expression-play" onClick={() => speakExpression(item.example)} aria-label={`听${item.phrase}例句的粤语朗读`}>▶ 听例句</button>
+          </article>)}
+        </div>
+      </section>
+  );
+}
+
+export function QuizSection() {
+  const [question, setQuestion] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const current = quiz[question];
+  const progress = useMemo(
+    () => Math.round(((question + (selected !== null ? 1 : 0)) / quiz.length) * 100),
+    [question, selected],
+  );
+
+  function choose(index: number) {
+    if (selected !== null) return;
+    setSelected(index);
+    if (index === current.answer) setScore((value) => value + 1);
+  }
+
+  function nextQuestion() {
+    if (question === quiz.length - 1) {
+      setFinished(true);
+      return;
+    }
+    setQuestion((value) => value + 1);
+    setSelected(null);
+  }
+
+  function restart() {
+    setQuestion(0);
+    setSelected(null);
+    setScore(0);
+    setFinished(false);
+  }
+
+  return (
+      <section className="quiz-section section" id="quiz">
+        <div className="quiz-intro"><p className="eyebrow dark"><span>●</span> 发音挑战</p><h2>你有几醒？</h2><p>快问快答，马上知道自己最容易错边度。</p><div className="quiz-mark">粤<br />字<br />醒</div></div>
+        <div className="quiz-card">
+          {finished ? <div className="result">
+            <span className="result-icon">醒</span><p className="eyebrow dark">挑战完成</p><h3>{score} / {quiz.length}</h3><p>{score === quiz.length ? "全中！你对粤语字音好敏感。" : "有进步空间，返去温多次就稳阵。"}</p><button className="primary-button" onClick={restart}>再试一次 <span>↻</span></button>
+          </div> : <>
+            <div className="quiz-meta"><span>问题 {question + 1} / {quiz.length}</span><span>{progress}%</span></div>
+            <div className="progress"><i style={{ width: `${progress}%` }} /></div>
+            <h3>{current.prompt}</h3><p className="en quiz-prompt-en">{current.promptEn}</p>
+            <div className="options">
+              {current.options.map((option, index) => {
+                const state = selected === null ? "" : index === current.answer ? "correct" : index === selected ? "wrong-answer" : "dim";
+                return <button className={state} key={option} onClick={() => choose(index)} disabled={selected !== null}><span>{String.fromCharCode(65 + index)}</span>{option}<b>{state === "correct" ? "✓" : state === "wrong-answer" ? "×" : ""}</b></button>;
+              })}
+            </div>
+            {selected !== null && <div className={`feedback ${selected === current.answer ? "good" : "try"}`}><strong>{selected === current.answer ? "答啱咗！" : "差少少！"}</strong><span>{current.explain}<span className="en">{current.explainEn}</span></span><button onClick={nextQuestion}>{question === quiz.length - 1 ? "睇成绩" : "下一题"} →</button></div>}
+          </>}
+        </div>
+      </section>
+  );
+}
