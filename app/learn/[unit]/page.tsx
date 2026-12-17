@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import {
   PolyphonicSection,
   MistakesSection,
-  ExpressionsSection,
   QuizSection,
 } from "../../components";
 
@@ -22,14 +21,6 @@ const units = {
     next: "expressions",
     nextTitle: "地道表達",
     Section: MistakesSection,
-  },
-  expressions: {
-    num: "03",
-    title: "地道表達",
-    titleEn: "Idiomatic Cantonese expressions",
-    next: "quiz",
-    nextTitle: "挑戰 · 發音測驗",
-    Section: ExpressionsSection,
   },
   quiz: {
     num: "04",

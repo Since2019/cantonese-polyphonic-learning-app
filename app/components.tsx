@@ -195,7 +195,7 @@ export function MistakesSection() {
   );
 }
 
-export function ExpressionsSection() {
+export function ExpressionsSection({ level }: { level?: number }) {
   const { speakExpression, voiceNote } = useCantoneseAudio();
   return (
       <section className="expressions section" id="expressions">
@@ -205,7 +205,7 @@ export function ExpressionsSection() {
           {voiceNote && <p className="voice-note" role="status">{voiceNote}</p>}
         </div>
         <div className="expression-grid">
-          {expressions.map((item, index) => <article key={item.phrase}>
+          {expressions.filter((item) => !level || item.level === level).sort((a, b) => a.rank - b.rank).map((item, index) => <article key={item.phrase}>
             <div className="expression-top"><span className="card-index">{String(index + 1).padStart(2, "0")}</span><span className="register">{item.register}</span></div>
             <h3>{item.phrase}</h3>
             <p className="expression-jyutping">{item.jyutping}</p>

@@ -102,3 +102,4 @@ footer { padding:35px 6vw; background:var(--ink); color:white; display:flex; ali
 /* 懶音提示入面嘅英文唔好俾圓形勾號嘅 span 樣式套住 */
 .lazy-list article > p.mouth-tip { padding:12px 14px; z-index:6; border:1px solid #d6d7d1; box-shadow:4px 4px 0 rgba(16,27,34,.18); font-size:12px !important; line-height:1.7; }
 .lazy-list article > p.mouth-tip span.en { display:block; width:auto; height:auto; margin:6px 0 0; border-radius:0; place-items:normal; }
+.unit-hero-desc { margin:18px 0 0; max-width:640px; color:#4c5a63; font-size:15px; line-height:1.8; }

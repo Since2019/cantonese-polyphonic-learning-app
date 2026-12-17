@@ -154,11 +154,22 @@ export const lazySounds = [
   { pattern: "-NG → -N", word: "香港", standard: "hoeng1 gong2", casual: "hoen1 gon2", tip: "-ng 在舌根收音；不要用舌尖的 -n 代替。", tipEn: "-ng closes at the back of the tongue; do not replace it with tongue-tip -n." },
 ];
 
+
+// 地道表達按常用程度分三級：1 日日都用，2 經常聽到，3 進階地道。
+export const expressionLevels = [
+  { level: 1, slug: "daily", num: "03-1", title: "地道表達 · 日日都用", titleEn: "Daily essentials — use these every day",
+    desc: "唔該、冇謂、頂唔順：每日開口就會用到嘅五句，先學呢級。", descEn: "The five you will actually say every day. Start here." },
+  { level: 2, slug: "common", num: "03-2", title: "地道表達 · 經常聽到", titleEn: "Very common — you will hear these often",
+    desc: "陰功、唔抵、心思思：電視同朋友口中經常出現，聽得明先至跟得上。", descEn: "All over TV and conversation; understanding these keeps you in the loop." },
+  { level: 3, slug: "advanced", num: "03-3", title: "地道表達 · 進階地道", titleEn: "Advanced & situational",
+    desc: "牙煙、食死貓、坐定粒六：場景限定、語氣要拿捏，識用就好地道。", descEn: "Situation-specific and tone-sensitive; using these well sounds truly local." },
+];
+
 // 地道表達：新一批表達直接往這個數組加，卡片會自動渲染。
 // phrase 用粵語正字，written 是聊天裏常見的同音/簡體寫法，方便對照認字。
 export const expressions = [
   {
-    phrase: "冇謂",
+    phrase: "冇謂", level: 1, rank: 2,
     written: "聊天常寫：無位",
     jyutping: "mou5 wai6",
     meaning: "沒必要、不值得、別白折騰", meaningEn: "No need, not worth it, don't bother",
@@ -168,7 +179,7 @@ export const expressions = [
     note: "正字是「冇謂」，不是「無位」；「謂」在這裏是“值得、犯得着”的意思。", noteEn: "Written 冇謂, not 無位; 謂 here means 'worth it'.",
   },
   {
-    phrase: "冇事搞屎",
+    phrase: "冇事搞屎", level: 3, rank: 15,
     written: "聊天常寫：無事搞屎",
     jyutping: "mou5 si6 gaau2 si2",
     meaning: "沒事找事、自找麻煩", meaningEn: "Making trouble for yourself for no reason",
@@ -178,7 +189,7 @@ export const expressions = [
     note: "有「屎」字，只適合熟人之間調侃；正式場合改説「冇事揾事嚟搞」。", noteEn: "Contains a crude word; only for teasing among close friends. Use 冇事揾事嚟搞 in formal settings.",
   },
   {
-    phrase: "陰功",
+    phrase: "陰功", level: 2, rank: 6,
     written: "常説：陰功咯",
     jyutping: "jam1 gung1",
     meaning: "真慘、可憐、造孽啊", meaningEn: "Poor thing, how miserable, what a pity",
@@ -188,7 +199,7 @@ export const expressions = [
     note: "聽到慘事時嘆一句「陰功」，語氣可真同情，也可帶點好笑的調侃。", noteEn: "Sighed on hearing something sad; can be genuine sympathy or amused teasing.",
   },
   {
-    phrase: "唔該",
+    phrase: "唔該", level: 1, rank: 1,
     written: "唔該曬 = 非常感謝",
     jyutping: "m4 goi1",
     meaning: "麻煩你了；也用來謝人幫忙", meaningEn: "Please / excuse me; also thanks for a service",
@@ -198,7 +209,7 @@ export const expressions = [
     note: "普通話要分“請”和“謝謝”，粵語一句「唔該」兩邊都包：求人時講，謝人服務時都講。", noteEn: "Mandarin splits 'please' and 'thank you'; Cantonese 唔該 covers both asking and thanking for service.",
   },
   {
-    phrase: "唔抵",
+    phrase: "唔抵", level: 2, rank: 7,
     written: "唔抵得 = 不服氣、眼紅",
     jyutping: "m4 dai2",
     meaning: "不划算、不值得", meaningEn: "Not worth it, a bad deal",
@@ -208,7 +219,7 @@ export const expressions = [
     note: "「抵」一個字就講清值不值；加個「得」變成「唔抵得」，意思轉成不服氣、見不得人好。", noteEn: "抵 alone says whether something is worth it; 唔抵得 means resentful, unable to stand others doing well.",
   },
   {
-    phrase: "頂唔順",
+    phrase: "頂唔順", level: 1, rank: 3,
     written: "頂唔順啦 = 受不了啦",
     jyutping: "ding2 m4 seon6",
     meaning: "吃不消、受不了、撐不住", meaningEn: "Can't stand it, can't take any more",
@@ -218,7 +229,7 @@ export const expressions = [
     note: "字面是“頂不住、順不過來”，熱、累、吵、煩到極限都可以用。", noteEn: "Literally 'cannot hold up'; usable for heat, tiredness, noise or annoyance at the limit.",
   },
   {
-    phrase: "心思思",
+    phrase: "心思思", level: 2, rank: 8,
     written: "心思思咁 = 一直惦記着",
     jyutping: "sam1 si1 si1",
     meaning: "心裏惦記着、蠢蠢欲動想去做", meaningEn: "Constantly thinking about it, itching to do it",
@@ -228,7 +239,7 @@ export const expressions = [
     note: "普通話沒有這個疊字説法；心裏面有個念頭一直轉，就是心思思。", noteEn: "Mandarin has no such reduplicated form; a thought going round in your heart is 心思思.",
   },
   {
-    phrase: "眼甘甘",
+    phrase: "眼甘甘", level: 2, rank: 9,
     written: "眼甘甘望住 = 眼巴巴看着",
     jyutping: "ngaan5 gam1 gam1",
     meaning: "眼巴巴地看着、幹看着沒辦法", meaningEn: "Watching helplessly, looking on with longing",
@@ -238,7 +249,7 @@ export const expressions = [
     note: "想吃、想拿、想幫手但輪不到自己，只能望住，就是眼甘甘。", noteEn: "Wanting to eat, take or help but not getting a turn, only able to watch.",
   },
   {
-    phrase: "牙煙",
+    phrase: "牙煙", level: 3, rank: 11,
     written: "好牙煙 = 好危險",
     jyutping: "ngaa4 jin1",
     meaning: "危險、驚險、差一點出事", meaningEn: "Dangerous, a close shave",
@@ -248,7 +259,7 @@ export const expressions = [
     note: "同牙齒和煙都沒關係；險象環生、捏一把汗的場面，粵語講牙煙。", noteEn: "Nothing to do with teeth or smoke; a nail-biting close call is 牙煙.",
   },
   {
-    phrase: "坐定粒六",
+    phrase: "坐定粒六", level: 3, rank: 14,
     written: "坐定粒六等 = 篤定地等",
     jyutping: "co5 ding6 nap1 luk6",
     meaning: "穩穩坐着等、胸有成竹不慌", meaningEn: "Sitting tight and waiting, calm and confident",
@@ -258,7 +269,7 @@ export const expressions = [
     note: "來自骰子：粒六即骰子的六點，坐定了就不動；普通話沒有這個畫面感説法。", noteEn: "From dice: 粒六 is the six face; once seated, you do not move. Mandarin has no such image.",
   },
   {
-    phrase: "話唔埋",
+    phrase: "話唔埋", level: 2, rank: 10,
     written: "話唔埋㗎 = 説不準的",
     jyutping: "waa6 m4 maai4",
     meaning: "説不準、難説、未必", meaningEn: "Hard to say, not necessarily, who knows",
@@ -268,7 +279,7 @@ export const expressions = [
     note: "字面是“話説不齊、説不埋口”，事情還沒定，留一線就講話唔埋。", noteEn: "Literally 'the words do not close up'; when things are undecided, leave room with 話唔埋.",
   },
   {
-    phrase: "大把世界",
+    phrase: "大把世界", level: 1, rank: 5,
     written: "大把世界等你 = 機會多的是",
     jyutping: "daai6 baa2 sai3 gaai3",
     meaning: "機會多的是、前途廣闊，不用吊死一處", meaningEn: "Plenty of opportunities out there; don't fixate on one place",
@@ -278,7 +289,7 @@ export const expressions = [
     note: "字面是“一大把世界”，勸人別鑽牛角尖時最常用。", noteEn: "Literally 'a big handful of world'; most used to talk someone out of fixating.",
   },
   {
-    phrase: "食死貓",
+    phrase: "食死貓", level: 3, rank: 13,
     written: "食咗只死貓 = 背了黑鍋",
     jyutping: "sik6 sei2 maau1",
     meaning: "替人背黑鍋、無辜受過", meaningEn: "Taking the blame for someone else",
@@ -288,7 +299,7 @@ export const expressions = [
     note: "字面是“吃死貓”，冤枉氣要硬吞下去，就是食死貓。", noteEn: "Literally 'eating a dead cat'; swallowing an injustice is 食死貓.",
   },
   {
-    phrase: "扮嘢",
+    phrase: "扮嘢", level: 3, rank: 12,
     written: "唔好扮嘢 = 別裝了",
     jyutping: "baan6 je5",
     meaning: "裝模作樣、擺架子、裝腔作勢", meaningEn: "Putting on airs, pretending, showing off",
@@ -298,7 +309,7 @@ export const expressions = [
     note: "「嘢」是東西；扮嘢就是扮出個樣子來。語氣可輕可重，看場合。", noteEn: "嘢 means 'thing'; 扮嘢 is putting on a show. Tone ranges from light to sharp.",
   },
   {
-    phrase: "濕濕碎",
+    phrase: "濕濕碎", level: 1, rank: 4,
     written: "濕濕碎啦 = 小意思啦",
     jyutping: "sap1 sap1 seoi3",
     meaning: "小事一樁、小意思，不用放在心上", meaningEn: "A trifle, no big deal, think nothing of it",
