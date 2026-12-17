@@ -28,7 +28,7 @@ export function useCantoneseAudio() {
       const name = voice.name.toLowerCase();
       if (lang.startsWith("yue")) return 4;
       if (lang === "zh-hk" || lang.startsWith("zh-hk-")) return 3;
-      if (name.includes("cantonese") || name.includes("粵語") || name.includes("粤语")) return 2;
+      if (name.includes("cantonese") || name.includes("粵語") || name.includes("粵語")) return 2;
       if (name.includes("hong kong") || name.includes("香港")) return 1;
       return 0;
     };
@@ -65,8 +65,8 @@ export function useCantoneseAudio() {
       const voice = findCantoneseVoice();
       setVoiceNote(
         voice
-          ? `粤语语音已就绪：${voice.name}（${voice.lang}）`
-          : "未检测到粤语语音：请用 Chrome / Edge 打开，或在 Windows 设置里添加「中文（香港）」语音包。冇粤语语音时唔会用普通话顶替。",
+          ? `粵語語音已就緒：${voice.name}（${voice.lang}）`
+          : "未檢測到粵語語音：請用 Chrome / Edge 打開，或在 Windows 設置裏添加「中文（香港）」語音包。冇粵語語音時唔會用普通話頂替。",
       );
     };
     void report();
@@ -80,14 +80,14 @@ export function useCantoneseAudio() {
 
   async function speakExpression(text: string) {
     if (!("speechSynthesis" in window)) {
-      setVoiceNote("呢个浏览器唔支持语音朗读，请换 Chrome / Edge。");
+      setVoiceNote("呢個瀏覽器唔支持語音朗讀，請換 Chrome / Edge。");
       return;
     }
     await loadVoices();
     const voice = findCantoneseVoice();
     if (!voice) {
-      // 冇粤语语音就唔读，唔好用普通话顶替，读错仲衰过唔读。
-      setVoiceNote("未检测到粤语语音，已停止朗读（唔用普通话顶替）。请用 Chrome / Edge 打开，或在 Windows 设置 → 时间和语言 → 语音 里添加「中文（香港）」语音包后刷新。");
+      // 冇粵語語音就唔讀，唔好用普通話頂替，讀錯仲衰過唔讀。
+      setVoiceNote("未檢測到粵語語音，已停止朗讀（唔用普通話頂替）。請用 Chrome / Edge 打開，或在 Windows 設置 → 時間和語言 → 語音 裏添加「中文（香港）」語音包後刷新。");
       return;
     }
     window.speechSynthesis.cancel();
@@ -106,7 +106,7 @@ export function HeroSoundButton() {
   const { playCantonese } = useCantoneseAudio();
   return (
     <button className="sound-button" onClick={() => playCantonese("/audio/hero.mp3")}>
-      ◖)) <span>听听粤语</span>
+      ◖)) <span>聽聽粵語</span>
     </button>
   );
 }
@@ -118,21 +118,21 @@ export function PolyphonicSection() {
   return (
       <section className="lesson section" id="learn">
         <div className="section-heading">
-          <div><p className="eyebrow dark"><span>●</span> 今日重点</p><h2>睇清语境，<br />自然读得啱。</h2></div>
-          <p>点选汉字，比较它在不同词语里的读音。按小喇叭，还可以听整组词语。</p>
+          <div><p className="eyebrow dark"><span>●</span> 今日重點</p><h2>睇清語境，<br />自然讀得啱。</h2></div>
+          <p>點選漢字，比較它在不同詞語裏的讀音。按小喇叭，還可以聽整組詞語。</p>
         </div>
-        <div className="word-tabs" role="tablist" aria-label="选择多音字">
+        <div className="word-tabs" role="tablist" aria-label="選擇多音字">
           {words.map((item, index) => <button role="tab" aria-selected={activeWord === index} key={item.char} onClick={() => setActiveWord(index)}><span>{item.char}</span><small>0{index + 1}</small></button>)}
         </div>
         <div className="word-workbench">
-          <div className="word-focus"><span className="focus-label">多音字档案</span><strong>{word.char}</strong><p>{word.note}</p><p className="en en-light">{word.noteEn}</p></div>
+          <div className="word-focus"><span className="focus-label">多音字檔案</span><strong>{word.char}</strong><p>{word.note}</p><p className="en en-light">{word.noteEn}</p></div>
           <div className="reading-list">
             {word.readings.map((reading, index) => (
               <article key={reading.jyutping}>
                 <span className="reading-num">0{index + 1}</span>
                 <div><p className="jyutping">{reading.jyutping}</p><h3>{reading.label}</h3><p>{reading.gloss}</p><p className="en">{reading.glossEn}</p></div>
-                <div className="example"><span>例词</span><b>{reading.example}</b></div>
-                <button className="play" aria-label={`播放${reading.example}的粤语录音`} onClick={() => playCantonese(reading.audio)}>▶</button>
+                <div className="example"><span>例詞</span><b>{reading.example}</b></div>
+                <button className="play" aria-label={`播放${reading.example}的粵語錄音`} onClick={() => playCantonese(reading.audio)}>▶</button>
               </article>
             ))}
           </div>
@@ -146,8 +146,8 @@ export function MistakesSection() {
   return (
       <section className="mistakes section" id="mistakes">
         <div className="section-heading light">
-          <div><p className="eyebrow"><span>●</span> 眼利训练</p><h2>唔好贪同音，<br />写错第二个字。</h2></div>
-          <p>口语听落一样，写出来未必一样。认住字义，比死记字形更有效。</p>
+          <div><p className="eyebrow"><span>●</span> 眼利訓練</p><h2>唔好貪同音，<br />寫錯第二個字。</h2></div>
+          <p>口語聽落一樣，寫出來未必一樣。認住字義，比死記字形更有效。</p>
         </div>
         <div className="mistake-grid">
           {mistakes.map((item, index) => <article key={item.title}>
@@ -158,12 +158,12 @@ export function MistakesSection() {
         </div>
         <div className="pronunciation-block">
           <div className="pronunciation-heading">
-            <p><span>02</span> 读音陷阱</p>
-            <h3>望落熟口熟面，<br />开口先知读错。</h3>
+            <p><span>02</span> 讀音陷阱</p>
+            <h3>望落熟口熟面，<br />開口先知讀錯。</h3>
           </div>
           <div className="trap-list">
             {pronunciationTraps.map((item) => <article key={item.char}>
-              <button className="trap-char" onClick={() => playCantonese(item.audio)} aria-label={`播放${item.char}字粤语例词`}>
+              <button className="trap-char" onClick={() => playCantonese(item.audio)} aria-label={`播放${item.char}字粵語例詞`}>
                 {item.char}<small>{item.traditional === item.char ? "" : `繁：${item.traditional}`}</small>
               </button>
               <div className="trap-copy">
@@ -171,18 +171,18 @@ export function MistakesSection() {
                 <h4>{item.example}</h4>
                 <p>{item.reminder}</p><p className="en en-light">{item.reminderEn}</p>
               </div>
-              <button className="trap-play" onClick={() => playCantonese(item.audio)} aria-label={`听${item.example}的粤语录音`}>▶</button>
+              <button className="trap-play" onClick={() => playCantonese(item.audio)} aria-label={`聽${item.example}的粵語錄音`}>▶</button>
             </article>)}
           </div>
         </div>
         <div className="lazy-block">
           <div className="lazy-heading">
-            <p><span>03</span> 懒音对照</p>
-            <h3>讲快可以，<br />咬字都要清。</h3>
-            <p className="lazy-note">口音会随地区和世代变化；这里以朗读、播音时较完整的粤拼作练习目标。</p>
+            <p><span>03</span> 懶音對照</p>
+            <h3>講快可以，<br />咬字都要清。</h3>
+            <p className="lazy-note">口音會隨地區和世代變化；這裏以朗讀、播音時較完整的粵拼作練習目標。</p>
           </div>
           <div className="lazy-list">
-            <div className="lazy-labels"><span>字词</span><span>完整读音</span><span>常见省音</span></div>
+            <div className="lazy-labels"><span>字詞</span><span>完整讀音</span><span>常見省音</span></div>
             {lazySounds.map((item) => <article key={item.word}>
               <div className="lazy-word"><small>{item.pattern}</small><strong>{item.word}</strong></div>
               <p className="standard"><span>✓</span>{item.standard}</p>
@@ -200,8 +200,8 @@ export function ExpressionsSection() {
   return (
       <section className="expressions section" id="expressions">
         <div className="section-heading">
-          <div><p className="eyebrow dark"><span>●</span> 地道表达</p><h2>普通话冇呢句，<br />粤语一讲就明。</h2></div>
-          <p>冇谓、阴功呢类说法，普通话冇一对一嘅词，要成句记。每张卡有粤拼、普通话意思同例句，按喇叭听粤语朗读（用设备嘅粤语语音）。</p>
+          <div><p className="eyebrow dark"><span>●</span> 地道表達</p><h2>普通話冇呢句，<br />粵語一講就明。</h2></div>
+          <p>冇謂、陰功呢類説法，普通話冇一對一嘅詞，要成句記。每張卡有粵拼、普通話意思同例句，按喇叭聽粵語朗讀（用設備嘅粵語語音）。</p>
           {voiceNote && <p className="voice-note" role="status">{voiceNote}</p>}
         </div>
         <div className="expression-grid">
@@ -216,7 +216,7 @@ export function ExpressionsSection() {
               <span>{item.exampleGloss}</span><span className="en">{item.exampleGlossEn}</span>
             </div>
             <p className="expression-note">{item.note}<span className="en">{item.noteEn}</span></p>
-            <button className="expression-play" onClick={() => speakExpression(item.example)} aria-label={`听${item.phrase}例句的粤语朗读`}>▶ 听例句</button>
+            <button className="expression-play" onClick={() => speakExpression(item.example)} aria-label={`聽${item.phrase}例句的粵語朗讀`}>▶ 聽例句</button>
           </article>)}
         </div>
       </section>
@@ -258,12 +258,12 @@ export function QuizSection() {
 
   return (
       <section className="quiz-section section" id="quiz">
-        <div className="quiz-intro"><p className="eyebrow dark"><span>●</span> 发音挑战</p><h2>你有几醒？</h2><p>快问快答，马上知道自己最容易错边度。</p><div className="quiz-mark">粤<br />字<br />醒</div></div>
+        <div className="quiz-intro"><p className="eyebrow dark"><span>●</span> 發音挑戰</p><h2>你有幾醒？</h2><p>快問快答，馬上知道自己最容易錯邊度。</p><div className="quiz-mark">粵<br />字<br />醒</div></div>
         <div className="quiz-card">
           {finished ? <div className="result">
-            <span className="result-icon">醒</span><p className="eyebrow dark">挑战完成</p><h3>{score} / {quiz.length}</h3><p>{score === quiz.length ? "全中！你对粤语字音好敏感。" : "有进步空间，返去温多次就稳阵。"}</p><button className="primary-button" onClick={restart}>再试一次 <span>↻</span></button>
+            <span className="result-icon">醒</span><p className="eyebrow dark">挑戰完成</p><h3>{score} / {quiz.length}</h3><p>{score === quiz.length ? "全中！你對粵語字音好敏感。" : "有進步空間，返去温多次就穩陣。"}</p><button className="primary-button" onClick={restart}>再試一次 <span>↻</span></button>
           </div> : <>
-            <div className="quiz-meta"><span>问题 {question + 1} / {quiz.length}</span><span>{progress}%</span></div>
+            <div className="quiz-meta"><span>問題 {question + 1} / {quiz.length}</span><span>{progress}%</span></div>
             <div className="progress"><i style={{ width: `${progress}%` }} /></div>
             <h3>{current.prompt}</h3><p className="en quiz-prompt-en">{current.promptEn}</p>
             <div className="options">
@@ -272,7 +272,7 @@ export function QuizSection() {
                 return <button className={state} key={option} onClick={() => choose(index)} disabled={selected !== null}><span>{String.fromCharCode(65 + index)}</span>{option}<b>{state === "correct" ? "✓" : state === "wrong-answer" ? "×" : ""}</b></button>;
               })}
             </div>
-            {selected !== null && <div className={`feedback ${selected === current.answer ? "good" : "try"}`}><strong>{selected === current.answer ? "答啱咗！" : "差少少！"}</strong><span>{current.explain}<span className="en">{current.explainEn}</span></span><button onClick={nextQuestion}>{question === quiz.length - 1 ? "睇成绩" : "下一题"} →</button></div>}
+            {selected !== null && <div className={`feedback ${selected === current.answer ? "good" : "try"}`}><strong>{selected === current.answer ? "答啱咗！" : "差少少！"}</strong><span>{current.explain}<span className="en">{current.explainEn}</span></span><button onClick={nextQuestion}>{question === quiz.length - 1 ? "睇成績" : "下一題"} →</button></div>}
           </>}
         </div>
       </section>

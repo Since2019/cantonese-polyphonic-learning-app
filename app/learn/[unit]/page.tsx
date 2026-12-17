@@ -9,31 +9,31 @@ import {
 const units = {
   polyphonic: {
     num: "01",
-    title: "识字 · 多音字",
+    title: "識字 · 多音字",
     titleEn: "Polyphonic characters",
     next: "mistakes",
-    nextTitle: "避错 · 正字与读音陷阱",
+    nextTitle: "避錯 · 正字與讀音陷阱",
     Section: PolyphonicSection,
   },
   mistakes: {
     num: "02",
-    title: "避错 · 正字与读音陷阱",
+    title: "避錯 · 正字與讀音陷阱",
     titleEn: "Common mistakes & pronunciation traps",
     next: "expressions",
-    nextTitle: "地道表达",
+    nextTitle: "地道表達",
     Section: MistakesSection,
   },
   expressions: {
     num: "03",
-    title: "地道表达",
+    title: "地道表達",
     titleEn: "Idiomatic Cantonese expressions",
     next: "quiz",
-    nextTitle: "挑战 · 发音测验",
+    nextTitle: "挑戰 · 發音測驗",
     Section: ExpressionsSection,
   },
   quiz: {
     num: "04",
-    title: "挑战 · 发音测验",
+    title: "挑戰 · 發音測驗",
     titleEn: "Pronunciation quiz",
     next: null,
     nextTitle: null,
@@ -60,19 +60,19 @@ export default async function UnitPage({
   return (
     <main>
       <header className="topbar">
-        <a className="brand" href="/" aria-label="粤字醒首页"><span>粵</span> 粤字醒</a>
-        <nav aria-label="主导航">
-          <a href="/learn/polyphonic">识字</a>
-          <a href="/learn/mistakes">避错</a>
-          <a href="/learn/expressions">地道表达</a>
-          <a href="/learn/quiz">挑战</a>
+        <a className="brand" href="/" aria-label="粵字醒首頁"><span>粵</span> 粵字醒</a>
+        <nav aria-label="主導航">
+          <a href="/learn/polyphonic">識字</a>
+          <a href="/learn/mistakes">避錯</a>
+          <a href="/learn/expressions">地道表達</a>
+          <a href="/learn/quiz">挑戰</a>
         </nav>
-        <a className="nav-cta" href="/">返首页 <span>↩</span></a>
+        <a className="nav-cta" href="/">返首頁 <span>↩</span></a>
       </header>
 
       <section className="unit-hero">
-        <a className="unit-back" href="/#units">← 全部单元</a>
-        <p className="eyebrow dark"><span>●</span> 单元 {config.num}</p>
+        <a className="unit-back" href="/#units">← 全部單元</a>
+        <p className="eyebrow dark"><span>●</span> 單元 {config.num}</p>
         <h1 className="unit-title">{config.title}</h1>
         <p className="en unit-hero-en">{config.titleEn}</p>
       </section>
@@ -82,25 +82,25 @@ export default async function UnitPage({
       <section className="unit-next">
         {config.next ? (
           <>
-            <p>呢个单元学完啦，下一站：</p>
+            <p>呢個單元學完啦，下一站：</p>
             <a className="primary-button" href={`/learn/${config.next}`}>
-              下一个单元 · {config.nextTitle} <span>→</span>
+              下一個單元 · {config.nextTitle} <span>→</span>
             </a>
           </>
         ) : (
           <>
-            <p>四个单元全部行完，醒目晒！</p>
+            <p>四個單元全部行完，醒目曬！</p>
             <a className="primary-button" href="/#units">
-              返去拣单元再练 <span>↻</span>
+              返去揀單元再練 <span>↻</span>
             </a>
           </>
         )}
       </section>
 
       <footer>
-        <div className="brand"><span>粵</span> 粤字醒</div>
-        <p>听得明，更要读得准、写得啱。</p>
-        <a href="/">返首页 ↑</a>
+        <div className="brand"><span>粵</span> 粵字醒</div>
+        <p>聽得明，更要讀得準、寫得啱。</p>
+        <a href="/">返首頁 ↑</a>
       </footer>
     </main>
   );
