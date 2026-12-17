@@ -26,7 +26,7 @@ const units = [
     titleEn: "Idiomatic Cantonese expressions",
     desc: "冇謂、陰功、大把世界：普通話冇一對一説法嘅地道表達，按常用程度分三級，成句記，聽粵語朗讀。",
     descEn: "Expressions Mandarin has no one-to-one equivalent for, learned as whole phrases.",
-    meta: "15 張表達卡 · 按常用程度分 3 級",
+    meta: "16 張表達卡 · 按常用程度分 3 級",
   },
   {
     slug: "quiz",

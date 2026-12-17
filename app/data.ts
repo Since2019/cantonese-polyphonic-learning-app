@@ -179,7 +179,7 @@ export const expressions = [
     note: "正字是「冇謂」，不是「無位」；「謂」在這裏是“值得、犯得着”的意思。", noteEn: "Written 冇謂, not 無位; 謂 here means 'worth it'.",
   },
   {
-    phrase: "冇事搞屎", level: 3, rank: 15,
+    phrase: "冇事搞屎", level: 3, rank: 16,
     written: "聊天常寫：無事搞屎",
     jyutping: "mou5 si6 gaau2 si2",
     meaning: "沒事找事、自找麻煩", meaningEn: "Making trouble for yourself for no reason",
@@ -249,7 +249,7 @@ export const expressions = [
     note: "想吃、想拿、想幫手但輪不到自己，只能望住，就是眼甘甘。", noteEn: "Wanting to eat, take or help but not getting a turn, only able to watch.",
   },
   {
-    phrase: "牙煙", level: 3, rank: 11,
+    phrase: "牙煙", level: 3, rank: 12,
     written: "好牙煙 = 好危險",
     jyutping: "ngaa4 jin1",
     meaning: "危險、驚險、差一點出事", meaningEn: "Dangerous, a close shave",
@@ -259,7 +259,7 @@ export const expressions = [
     note: "同牙齒和煙都沒關係；險象環生、捏一把汗的場面，粵語講牙煙。", noteEn: "Nothing to do with teeth or smoke; a nail-biting close call is 牙煙.",
   },
   {
-    phrase: "坐定粒六", level: 3, rank: 14,
+    phrase: "坐定粒六", level: 3, rank: 15,
     written: "坐定粒六等 = 篤定地等",
     jyutping: "co5 ding6 nap1 luk6",
     meaning: "穩穩坐着等、胸有成竹不慌", meaningEn: "Sitting tight and waiting, calm and confident",
@@ -289,7 +289,7 @@ export const expressions = [
     note: "字面是“一大把世界”，勸人別鑽牛角尖時最常用。", noteEn: "Literally 'a big handful of world'; most used to talk someone out of fixating.",
   },
   {
-    phrase: "食死貓", level: 3, rank: 13,
+    phrase: "食死貓", level: 3, rank: 14,
     written: "食咗只死貓 = 背了黑鍋",
     jyutping: "sik6 sei2 maau1",
     meaning: "替人背黑鍋、無辜受過", meaningEn: "Taking the blame for someone else",
@@ -299,7 +299,7 @@ export const expressions = [
     note: "字面是“吃死貓”，冤枉氣要硬吞下去，就是食死貓。", noteEn: "Literally 'eating a dead cat'; swallowing an injustice is 食死貓.",
   },
   {
-    phrase: "扮嘢", level: 3, rank: 12,
+    phrase: "扮嘢", level: 3, rank: 13,
     written: "唔好扮嘢 = 別裝了",
     jyutping: "baan6 je5",
     meaning: "裝模作樣、擺架子、裝腔作勢", meaningEn: "Putting on airs, pretending, showing off",
@@ -318,11 +318,21 @@ export const expressions = [
     register: "日常口語",
     note: "字面是“濕濕碎碎的小東西”，小到不值一提，所以講濕濕碎。", noteEn: "Literally 'damp little bits'; so small it is not worth mentioning.",
   },
+  {
+    phrase: "食得鹹魚抵得渴", level: 2, rank: 11,
+    written: "聊天常寫：食得咸鱼抵得渴",
+    jyutping: "sik6 dak1 haam4 jyu4 dai2 dak1 hot3",
+    meaning: "既然做了選擇，就要承擔後果，別抱怨", meaningEn: "If you eat salted fish, you must bear the thirst — accept the consequences of your choices",
+    example: "你自己揀嘅，食得鹹魚抵得渴啦。",
+    exampleGloss: "你自己選的，就要承擔後果啦。", exampleGlossEn: "You chose it yourself, so live with the consequences.",
+    register: "日常俗語",
+    note: "鹹魚好鹹，食完一定口渴；比喻揀咗就要認，唔好事後怨。正字「鹹」唔係「咸」。", noteEn: "Salted fish makes you thirsty; the point is owning your choice without complaining. Written 鹹, not 咸.",
+  },
 ];
 
 export const quiz = [
   { prompt: "「銀行」裏面的「行」點讀？", promptEn: "How is 行 read in 銀行 (bank)?", options: ["haang4", "hong4", "hang6"], answer: 1, explain: "「銀行」屬於行業義，讀 hong4。", explainEn: "銀行 uses the trade sense, read hong4." },
-  { prompt: "邊句寫法更準確？", promptEn: "Which sentence is written more correctly?", options: ["我係學校", "我喺學校", "我係學校"], answer: 1, explain: "講所在位置要用「喺」；「係」表示“是”。", explainEn: "Use 喺 for location; 係 means 'to be'." },
+  { prompt: "邊句寫法更準確？", promptEn: "Which sentence is written more correctly?", options: ["我係學校", "我喺學校", "我系學校"], answer: 1, explain: "講所在位置要用「喺」；「係」表示“是”。", explainEn: "Use 喺 for location; 係 means 'to be'." },
   { prompt: "「音樂」裏面的「樂」點讀？", promptEn: "How is 樂 read in 音樂 (music)?", options: ["lok6", "ngok6", "zoek6"], answer: 1, explain: "表示音樂、樂器時，「樂」讀 ngok6。", explainEn: "For music and instruments, 樂 is ngok6." },
   { prompt: "「閃爍」裏面的「爍」點讀？", promptEn: "How is 爍 read in 閃爍 (to twinkle)?", options: ["lok6", "soek3", "zoek6"], answer: 1, explain: "「閃爍」讀 sim2 soek3，「爍」是短促的入聲字。", explainEn: "閃爍 is sim2 soek3; 爍 is a short checked syllable." },
   { prompt: "「打折」同「摺疊」的字音順序系？", promptEn: "What is the order of readings in 打折 and 摺疊?", options: ["zit3、zip3", "zip3、zit3", "zit6、zip6"], answer: 0, explain: "打折讀 daa2 zit3；摺疊讀 zip3 dip6。簡體都可見「折」，繁體字形會分開。", explainEn: "打折 is daa2 zit3; 摺疊 is zip3 dip6. Simplified merges them, traditional separates the forms." },
